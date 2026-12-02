@@ -1567,3 +1567,24 @@ that is not a consultation or lab work — not changed here.
 copy as owner and as front desk (no owner panels), desk and phone width with
 no sideways scroll.
 
+
+### C-043  ·  2083-08-16  ·  Patients and their sales cleared from the live database
+
+Owner: clear the patient data and the sales entered against it; purchases and
+the rest are real and stay. Answered: the whole patient side goes, the
+Rs 15,000 cheque payment to Unique Dental Art goes too, numbering restarts at
+1, and only the patient-side activity entries are removed.
+
+A one-off script (not committed) backed up all 49 tables (532 rows) to
+`backups/prod-before-clear-patients-sales-*.json` and read it back. It then
+ran one write transaction that refused to start unless every count and counter
+matched what the owner had been shown, which it did after a dry run (rolled
+back). **Cleared:** 6 patients, 14 visits, 7 bills, 7 service lines, 4 dues
+payments, 1 appointment, 2 alert records, 1 lab partner payment, and 14 audit
+entries (patient, dues, consultation, `lab.advance`, `lab_partner.payment`).
+A `patients.cleared` audit entry records the clear. **Numbering:** next patient,
+invoice and visit are 1 again; purchases go on from 21. **Kept, counts
+unchanged:** 20 purchases / 66 lines, 69 batches, 72 stock moves, 14 supplier
+payments, 3 suppliers, 43 items, 2 staff, 2 lab partners, 3 doctors, 27
+services, 20 groups, 4 users, company. Foreign-key check clean; recounted from
+a fresh connection afterwards.
