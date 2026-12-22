@@ -34,9 +34,6 @@ node .pitch-build/build-pdf.mjs
 PROOF=1 node .pitch-build/build-pdf.mjs # also writes proof/pNN.png + a fill report
 ```
 
-Logins on the demo database: `admin/admin123` (owner), `bikash/staff123`
-(counter), `karki/doctor123` (doctor — created by `capture-doctor.mjs`).
-
 ## What each script is for
 
 | Script | Does |

@@ -23,9 +23,6 @@ node .pitch-build/dental/crop.mjs
 PROOF=1 node .pitch-build/dental/build-pdf.mjs   # proof/pNN.png + how full each page is
 ```
 
-Logins on the demo: `admin/admin123` (owner), `bikash/staff123` (front desk),
-`karki/doctor123` (a dentist's own phone screens).
-
 | File | Does |
 |---|---|
 | `seed.test.ts` | The demo clinic, through the app's own code: dental groups and services (placeholder rates), three dentists with shares, two labs, twelve patients, bills oldest first, treatment notes, lab work at every stage, appointments, tooth marks, supplies, staff and a salary month. |

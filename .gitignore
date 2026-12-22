@@ -29,3 +29,6 @@ public/ort/
 
 # Kilo Code worktrees: a full second copy of the repo, never committed
 .kilo/
+
+# Internal docs (contain admin logins / prod details) - never push
+/prod-docs/
