@@ -76,8 +76,6 @@ export interface PatientFormInput {
 function validate(input: PatientFormInput): string | null {
   if (!input.name.trim()) return "Enter the patient's name.";
   if (!["f", "m", "o"].includes(input.sex)) return "Choose the patient's sex.";
-  if (!input.phone.trim()) return "Enter a phone number.";
-  if (!input.address.trim()) return "Enter an address.";
   if (input.dobAd == null) {
     if (input.ageValue == null || !input.ageUnit) return "Enter the patient's age.";
     if (!isSaneAge(input.ageValue, input.ageUnit)) {

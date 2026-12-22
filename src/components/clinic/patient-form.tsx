@@ -234,7 +234,7 @@ export function PatientForm({
           </div>
         </Field>
 
-        <Field label="Phone" required htmlFor="phone">
+        <Field label="Phone" htmlFor="phone">
           <input
             id="phone"
             inputMode="tel"
@@ -262,7 +262,6 @@ export function PatientForm({
         <div className="sm:col-span-2">
           <Field
             label="Address"
-            required
             htmlFor="address"
             hint="District, municipality/ward and tole."
           >
