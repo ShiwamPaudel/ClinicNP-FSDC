@@ -20,6 +20,8 @@ const ACTION_LABEL: Record<string, string> = {
   "supplier.payment_voided": "Supplier payment undone",
   restore: "Everything restored from a backup",
   "trading.cleared": "Test purchases and bills cleared",
+  "purchases.removed": "Purchases removed",
+  "patients.cleared": "Patients and their bills cleared",
   "fiscal_year.closed": "Year closed",
 
   // people
