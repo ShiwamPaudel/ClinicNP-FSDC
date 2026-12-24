@@ -44,6 +44,7 @@ const ACTION_LABEL: Record<string, string> = {
   "doctor.share_changed": "Doctor's share changed",
   "lab_partner.created": "Laboratory added",
   "lab_partner.updated": "Laboratory details changed",
+  "lab_partner.deleted": "Laboratory removed",
   "lab_partner.payment": "Laboratory paid",
   "lab_partner.payment_voided": "Laboratory payment undone",
 
