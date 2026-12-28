@@ -299,7 +299,7 @@ const CHAPTERS = [
           "Open any bill to see its lines and <b>reprint</b> it for a customer.",
           "Made a mistake? <b>Cancel</b> a bill — the stock returns to the shelf and the bill keeps its number so nothing is ever quietly deleted.",
           "Take back part of a sale with a <b>return</b>; the medicine goes back on the shelf and the day's totals adjust.",
-          "A bill somebody still owes on says <b>Owes</b> and how much; once paid off it says <b>Dues cleared</b>. Everything owed is kept together under <b>Dues</b> — the next chapter.",
+          "A bill somebody still owes on says <b>Owes</b> and how much; once paid off it says <b>Paid</b>. Everything owed is kept together under <b>Dues</b> — the next chapter.",
         ],
       },
     ],

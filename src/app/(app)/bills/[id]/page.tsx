@@ -138,7 +138,7 @@ export default async function BillDetailPage({
               (dues.balancePaisa > 0 ? (
                 <Badge tone="warn">Owes {formatPaisa(dues.balancePaisa)}</Badge>
               ) : (
-                <Badge tone="ok">Dues cleared</Badge>
+                <Badge tone="ok">Paid</Badge>
               ))}
           </div>
           <BillActions

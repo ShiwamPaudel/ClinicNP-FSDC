@@ -154,7 +154,7 @@ export function BillRegister({
                       Owes {formatPaisa(b.balancePaisa, false)}
                     </Badge>
                   ) : b.paymentMethod === "credit" ? (
-                    <Badge tone="ok">Dues cleared</Badge>
+                    <Badge tone="ok">Paid</Badge>
                   ) : (
                     <Badge tone="ok">Saved</Badge>
                   )}
