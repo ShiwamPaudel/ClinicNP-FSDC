@@ -60,7 +60,8 @@ describe("the dues on a printed bill", () => {
 
   it("owes nothing on a reprint once the dues are paid", () => {
     const t = text({ paidPaisa: 400_000, returnedPaisa: 0, balancePaisa: 0 });
-    expect(t).toContain("Payment Dues cleared");
+    expect(t).toMatch(/Payment Paid Bill no/);
+    expect(t).not.toContain("Dues");
     expect(t).toContain(`Paid later ${formatPaisa(400_000)}`);
     expect(t).toContain(`Balance due ${formatPaisa(0)}`);
   });

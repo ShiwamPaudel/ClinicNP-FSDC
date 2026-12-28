@@ -74,7 +74,7 @@ export function InvoiceA4({ bill }: { bill: PrintBill }) {
           <div>
             <span className="a4-k">Payment</span>
             {bill.paymentMethod === "credit" && bill.duesSince?.balancePaisa === 0
-              ? "Dues cleared"
+              ? "Paid"
               : (METHOD_LABEL[bill.paymentMethod] ?? bill.paymentMethod)}
           </div>
         </div>
