@@ -73,7 +73,9 @@ export function InvoiceA4({ bill }: { bill: PrintBill }) {
           )}
           <div>
             <span className="a4-k">Payment</span>
-            {METHOD_LABEL[bill.paymentMethod] ?? bill.paymentMethod}
+            {bill.paymentMethod === "credit" && bill.duesSince?.balancePaisa === 0
+              ? "Dues cleared"
+              : (METHOD_LABEL[bill.paymentMethod] ?? bill.paymentMethod)}
           </div>
         </div>
         <div>
@@ -220,8 +222,8 @@ export function InvoiceA4({ bill }: { bill: PrintBill }) {
               </>
             )}
             {/* A bill on dues says what was paid and what is still owed, so
-                the patient's copy is the record of their debt. As at the
-                bill's own date: later payments are not printed back onto it. */}
+                the patient's copy is the record of their debt. A reprint also
+                carries what came in since, and owes what is owed now (D-167). */}
             {bill.paymentMethod === "credit" && bill.duePaisa != null && (
               <>
                 <tr>
@@ -233,9 +235,25 @@ export function InvoiceA4({ bill }: { bill: PrintBill }) {
                   </td>
                   <td className="a4-r">{formatPaisa(bill.paidNowPaisa ?? 0)}</td>
                 </tr>
+                {bill.duesSince && bill.duesSince.paidPaisa > 0 && (
+                  <tr>
+                    <td>Paid later</td>
+                    <td className="a4-r">{formatPaisa(bill.duesSince.paidPaisa)}</td>
+                  </tr>
+                )}
+                {bill.duesSince && bill.duesSince.returnedPaisa > 0 && (
+                  <tr>
+                    <td>Returned</td>
+                    <td className="a4-r">
+                      − {formatPaisa(bill.duesSince.returnedPaisa)}
+                    </td>
+                  </tr>
+                )}
                 <tr className="a4-grand">
                   <td>Balance due</td>
-                  <td className="a4-r">{formatPaisa(bill.duePaisa)}</td>
+                  <td className="a4-r">
+                    {formatPaisa(bill.duesSince?.balancePaisa ?? bill.duePaisa)}
+                  </td>
                 </tr>
               </>
             )}

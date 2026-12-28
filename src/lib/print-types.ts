@@ -80,5 +80,12 @@ export interface PrintBill {
   paidNowPaisa?: number;
   paidNowMethod?: "cash" | "qr";
   duePaisa?: number;
+  /** on a reprint of a bill on dues: what has come off the debt since the sale,
+   *  and what is owed today. Absent at the counter and on a cancelled bill. */
+  duesSince?: {
+    paidPaisa: number;
+    returnedPaisa: number;
+    balancePaisa: number;
+  };
   userName: string;
 }

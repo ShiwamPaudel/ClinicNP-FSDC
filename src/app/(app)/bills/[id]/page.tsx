@@ -104,11 +104,24 @@ export default async function BillDetailPage({
     paymentMethod: bill.paymentMethod as "cash" | "qr" | "credit",
     tenderedPaisa: bill.tenderedPaisa,
     changePaisa: Math.max(0, bill.tenderedPaisa - bill.totalPaisa),
-    // A reprint says what the bill said the day it was made: what was paid
-    // then and what was left owing. What is owed now is on the screen.
+    // A reprint says what was paid that day, what has been paid since, and
+    // what is still owed now, so a cleared bill never prints as owing (D-167).
     paidNowPaisa: dues?.paidAtSalePaisa,
     paidNowMethod: dues?.paidNowMethod ?? undefined,
     duePaisa: dues?.duePaisa,
+    duesSince:
+      dues && bill.status !== "cancelled"
+        ? {
+            // Everything that cleared the debt other than a return, which
+            // includes an old bill marked paid in full with no amount kept.
+            paidPaisa: Math.max(
+              0,
+              dues.duePaisa - dues.returnedAgainstDuePaisa - dues.balancePaisa,
+            ),
+            returnedPaisa: dues.returnedAgainstDuePaisa,
+            balancePaisa: dues.balancePaisa,
+          }
+        : undefined,
     userName: bill.userName,
   };
 
