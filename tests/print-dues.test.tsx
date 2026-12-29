@@ -55,22 +55,45 @@ describe("the dues on a printed bill", () => {
   });
 
   it("prints the same on a reprint when nothing has come in since", () => {
-    expect(text({ paidPaisa: 0, returnedPaisa: 0, balancePaisa: 400_000 })).toBe(text());
+    expect(text({ payments: [], otherPaidPaisa: 0, returnedPaisa: 0, balancePaisa: 400_000 })).toBe(text());
   });
 
-  it("owes nothing on a reprint once the dues are paid", () => {
-    const t = text({ paidPaisa: 400_000, returnedPaisa: 0, balancePaisa: 0 });
+  it("lists every payment with its date, and owes nothing once paid", () => {
+    const t = text({
+      payments: [
+        { dateBsLong: "7 Poush 2083", method: "cash", amountPaisa: 150_000 },
+        { dateBsLong: "13 Poush 2083", method: "qr", amountPaisa: 250_000 },
+      ],
+      otherPaidPaisa: 0,
+      returnedPaisa: 0,
+      balancePaisa: 0,
+    });
     expect(t).toMatch(/Payment Paid Bill no/);
     expect(t).not.toContain("Dues");
-    expect(t).toContain(`Paid later ${formatPaisa(400_000)}`);
+    expect(t).toContain(
+      `Paid (Cash) ${formatPaisa(500_000)} ` +
+        `Paid 7 Poush 2083 (Cash) ${formatPaisa(150_000)} ` +
+        `Paid 13 Poush 2083 (QR) ${formatPaisa(250_000)}`,
+    );
+    expect(t).not.toContain("Paid later");
     expect(t).toContain(`Balance due ${formatPaisa(0)}`);
   });
 
   it("owes only what is left after a part payment and a return", () => {
-    const t = text({ paidPaisa: 200_000, returnedPaisa: 50_000, balancePaisa: 150_000 });
+    const t = text({
+      payments: [{ dateBsLong: "7 Poush 2083", method: "cash", amountPaisa: 200_000 }],
+      otherPaidPaisa: 0,
+      returnedPaisa: 50_000,
+      balancePaisa: 150_000,
+    });
     expect(t).toMatch(/Payment Dues Bill no/);
-    expect(t).toContain(`Paid later ${formatPaisa(200_000)}`);
+    expect(t).toContain(`Paid 7 Poush 2083 (Cash) ${formatPaisa(200_000)}`);
     expect(t).toContain(`Returned − ${formatPaisa(50_000)}`);
     expect(t).toContain(`Balance due ${formatPaisa(150_000)}`);
+  });
+
+  it("still accounts for an old bill marked paid with no payment on record", () => {
+    const t = text({ payments: [], otherPaidPaisa: 400_000, returnedPaisa: 0, balancePaisa: 0 });
+    expect(t).toContain(`Paid later ${formatPaisa(400_000)}`);
   });
 });

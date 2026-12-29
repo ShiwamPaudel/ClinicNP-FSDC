@@ -112,11 +112,25 @@ export default async function BillDetailPage({
     duesSince:
       dues && bill.status !== "cancelled"
         ? {
-            // Everything that cleared the debt other than a return, which
-            // includes an old bill marked paid in full with no amount kept.
-            paidPaisa: Math.max(
+            // Every payment on its own line, so the bill handed over after
+            // each one shows them all (D-170).
+            payments: dues.payments
+              .filter((p) => !p.voided)
+              .map((p) => ({
+                dateBsLong: formatBS(bsFromDbText(p.dateBs), {
+                  form: "long",
+                  monthScript: "en",
+                }),
+                method: p.method,
+                amountPaisa: p.amountPaisa,
+              })),
+            // An old bill marked paid in full kept no amount for the rest.
+            otherPaidPaisa: Math.max(
               0,
-              dues.duePaisa - dues.returnedAgainstDuePaisa - dues.balancePaisa,
+              dues.duePaisa -
+                dues.receivedPaisa -
+                dues.returnedAgainstDuePaisa -
+                dues.balancePaisa,
             ),
             returnedPaisa: dues.returnedAgainstDuePaisa,
             balancePaisa: dues.balancePaisa,

@@ -83,7 +83,10 @@ export interface PrintBill {
   /** on a reprint of a bill on dues: what has come off the debt since the sale,
    *  and what is owed today. Absent at the counter and on a cancelled bill. */
   duesSince?: {
-    paidPaisa: number;
+    /** each payment taken since, oldest first; undone ones left out */
+    payments: { dateBsLong: string; method: string; amountPaisa: number }[];
+    /** cleared with no payment on record: an old bill marked paid in full */
+    otherPaidPaisa: number;
     returnedPaisa: number;
     balancePaisa: number;
   };

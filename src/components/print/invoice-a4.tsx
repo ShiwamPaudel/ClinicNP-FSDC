@@ -235,10 +235,20 @@ export function InvoiceA4({ bill }: { bill: PrintBill }) {
                   </td>
                   <td className="a4-r">{formatPaisa(bill.paidNowPaisa ?? 0)}</td>
                 </tr>
-                {bill.duesSince && bill.duesSince.paidPaisa > 0 && (
+                {bill.duesSince?.payments.map((p, i) => (
+                  <tr key={`p-${i}`}>
+                    <td>
+                      Paid {p.dateBsLong} ({p.method === "qr" ? "QR" : "Cash"})
+                    </td>
+                    <td className="a4-r">{formatPaisa(p.amountPaisa)}</td>
+                  </tr>
+                ))}
+                {bill.duesSince && bill.duesSince.otherPaidPaisa > 0 && (
                   <tr>
                     <td>Paid later</td>
-                    <td className="a4-r">{formatPaisa(bill.duesSince.paidPaisa)}</td>
+                    <td className="a4-r">
+                      {formatPaisa(bill.duesSince.otherPaidPaisa)}
+                    </td>
                   </tr>
                 )}
                 {bill.duesSince && bill.duesSince.returnedPaisa > 0 && (
